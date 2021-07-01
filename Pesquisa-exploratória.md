@@ -1,0 +1,1 @@
+pesquisa exploratória de análise quantitativa
