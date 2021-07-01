@@ -18,5 +18,5 @@ Arquivos para teste:
 
 
 ***
-[Documentação]()\
-[Pesquisa exploratória]()
+[Documentação](https://github.com/MMichels/nleaser_web/wiki/Documentação)\
+[Pesquisa exploratória](https://github.com/MMichels/nleaser_web/wiki/Pesquisa-exploratória)
