@@ -11,11 +11,12 @@ Para a extração de informações a partir de arquivos de texto, utiliza proces
 [Demonstração do NLEaser.](https://www.youtube.com/watch?v=o9XdoaMTw2c)
 
 Arquivos para teste:
-> [Comentários em sites de vendas online](https://bityli.com/YMWfr)
-> [Notícias de esportes](https://bityli.com/1ulO0)
-> [Reviews de filmes](https://bityli.com/GzCve)
+> [Comentários em sites de vendas online](https://bityli.com/YMWfr) \
+> [Notícias de esportes](https://bityli.com/1ulO0) \
+> [Reviews de filmes](https://bityli.com/GzCve) \
 > [Avaliações AirBnB](https://bityli.com/qQ06o)
 
 
-
-
+***
+[Documentação]()\
+[Resultados da pesquisa]()
