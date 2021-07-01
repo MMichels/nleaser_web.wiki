@@ -19,4 +19,4 @@ Arquivos para teste:
 
 ***
 [Documentação]()\
-[Resultados da pesquisa]()
+[Pesquisa exploratória]()
