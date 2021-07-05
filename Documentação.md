@@ -58,9 +58,13 @@ Cada um dos micros serviços está constantemente “ouvindo” sua respectiva f
 
 Quando o micro – serviço recebe uma tarefa para ser processada, ele irá recuperar os parâmetros para execução da tarefa do banco de dados, e durante o processamento da tarefa ele irá atualizar o progresso e o status da tarefa no BD, assim, a API pode acompanhar o status, progresso e erros de cada tarefa, e retornar essas informações ao usuário.
 </p>
+
+<br> <br>
+
 ### Detalhes do serviço de armazenamento das sentenças
 
-<a href="url"><img src="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/NLEaser%20Models%20Upload%20Arquivo.png" align="right" height="350" width="410" ></a>
+
+<a href="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/NLEaser%20Models%20Upload%20Arquivo.png" target="@blank"><img src="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/NLEaser%20Models%20Upload%20Arquivo.png" align="left" height="350" width="410" ></a>
 
 Toda vez que o usuário envia um arquivo para a API, a mesma irá realizar a leitura do arquivo, e das sentenças desse arquivo, de acordo com os parâmetros enviados pelo usuário.
 
@@ -77,14 +81,13 @@ Após o pré-processamento, o texto original, e o texto processado, ambos cripto
 
 ### Detalhes do serviço utilizado para gerar wordclouds
 
-<a href="url"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/Diagrama%20Gerar%20WordCloud.png?raw=true" align="left" height="420" width="460" ></a>
+<a href="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/Diagrama%20Gerar%20WordCloud.png?raw=true" target="@blank"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/Diagrama%20Gerar%20WordCloud.png?raw=true" align="left" height="400" width="430" ></a>
 
-<a href="url"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20Wordcloud.png?raw=true" align="right" height="420" width="470" ></a>
-
+<a href="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20Wordcloud.png?raw=true" target="@blank"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20Wordcloud.png?raw=true" align="left" height="400" width="440" ></a>
 
 Toda vez que esse micro serviço recebe uma tarefa, ele irá recuperar e descriptografar as sentenças pré-processadas do banco de dados e, utilizado a biblioteca WordCloud, a imagem do wordcloud é gerada, utilizando as stopwords do idioma, disponibilizadas pela biblioteca NLTK, os bytes da imagem são convertidos para o padrão Base64, criptografados e armazenados no banco de dados, juntamente com a referência para o arquivo de origem das sentenças.
 
-<br> <br> 
+<br> <br> <br> <br>
 
 ### Detalhes do serviço utilizado para extrair NGrams.
 
