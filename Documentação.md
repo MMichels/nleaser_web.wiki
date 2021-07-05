@@ -16,7 +16,7 @@ Para o desenvolvimento do protótipo, foram utilizadas técnicas comunicação c
 
 A arquitetura de micro serviços faz uso do RabbitMQ, na troca de mensagens entre a API e os micro serviços que estão em execução dentro de containers do Docker.
 
-<a href="url"><img src="https://i.ibb.co/NSvj9Tr/arquitetura-nlaser.jpg" align="left" height="320" width="580" ></a> 
+<a href="https://i.ibb.co/NSvj9Tr/arquitetura-nlaser.jpg" target="blank"><img src="https://i.ibb.co/NSvj9Tr/arquitetura-nlaser.jpg" align="left" height="320" width="580" ></a> 
 
 Para a implementação dos métodos de NLP foi utilizado a linguagem Python juntamente com bibliotecas e algoritmos prontos e mantidos pela comunidade através do desenvolvimento open source.
 
