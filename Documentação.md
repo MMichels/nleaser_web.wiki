@@ -43,7 +43,8 @@ Para o desenvolvimento da API foi utilizando o framework Flask, que disponibiliz
 A API conta com cadastro e login dos usuários utilizando JWT Token, cada usuário recebe também uma chave única de criptografia, que é utilizada junto com a chave primária da API para realizar a criptografia das sentenças de texto, para armazenamento no banco de dados.
 
 Visando a escalabilidade da ferramenta, os algoritmos de processamento dos dados foram desenvolvidos dentro de micro serviços independentes, um para o armazenamento de sentenças, um para gerar wordclouds, um para extrair NGrams e um para a extração de NER.
-<a href="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/Diagrama%20Upload%20Arquivo.png" target="blank"><img src="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/Diagrama%20Upload%20Arquivo.png" align="left" height="450" width="510" ></a>
+
+<a href="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/Diagrama%20Upload%20Arquivo.png" target="@blank"><img src="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/Diagrama%20Upload%20Arquivo.png" align="left" height="450" width="510" ></a>
 
 A API se comunica com o micro serviços através de registros de tarefas no banco de dados e troca de mensagens utilizando o software RabbitMQ, um message broker, que disponibiliza uma forma de comunicação entre serviços utilizando uma fila de mensagens.
 
