@@ -57,14 +57,10 @@ Cada um dos micros serviços está constantemente “ouvindo” sua respectiva f
 Quando o micro – serviço recebe uma tarefa para ser processada, ele irá recuperar os parâmetros para execução da tarefa do banco de dados, e durante o processamento da tarefa ele irá atualizar o progresso e o status da tarefa no BD, assim, a API pode acompanhar o status, progresso e erros de cada tarefa, e retornar essas informações ao usuário.
 </p>
 
-<br> <br>
 
 ### Detalhes do serviço de armazenamento das sentenças
 
-<a href="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/Diagrama%20Upload%20Arquivo.png" target="@blank"><img src="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/Diagrama%20Upload%20Arquivo.png" align="left" height="450" width="510" ></a>
-
-
-
+<a href="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/Diagrama%20Upload%20Arquivo.png" target="@blank"><img src="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/Diagrama%20Upload%20Arquivo.png" align="left" height="250" width="290" ></a>
 
 Toda vez que o usuário envia um arquivo para a API, a mesma irá realizar a leitura do arquivo, e das sentenças desse arquivo, de acordo com os parâmetros enviados pelo usuário.
 
@@ -75,15 +71,14 @@ Então, para cada sentença do arquivo, é gerada uma “tarefa de importação 
 
 Do outro lado da linha, o micro serviço de importação de sentenças estará aguardando por mensagens na fila do RabbitMQ, e a cada nova mensagem ele irá recuperar as informações da tarefa no BD.
 
-<br> <br> <br> 
-
-<a href="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/NLEaser%20Models%20Upload%20Arquivo.png" target="@blank"><img src="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/NLEaser%20Models%20Upload%20Arquivo.png" align="left" height="350" width="410" ></a>
-
 Utilizando as referências para o arquivo e para o usuário dono daquele arquivo, a chave de criptografia é recuperada, o texto é decriptografado e utilizando regras de expressão regular e a biblioteca NLTK (Natural Language Tool Kit), passa por um pré-processamento que irá colocar todas as letras em minúsculo, remove números e remove acentos e pontuação.
 
 Após o pré-processamento, o texto original, e o texto processado, ambos criptografados, juntamente com a referência para as informações do arquivo, são armazenados no banco de dados.
 
-<br> <br> <br> <br> <br> <br> <br> <br> 
+<a href="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/NLEaser%20Models%20Upload%20Arquivo.png" target="@blank"><img src="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/NLEaser%20Models%20Upload%20Arquivo.png" align="left" height="250" width="300" ></a>
+
+
+<br> <br> <br> <br> <br> <br> <br> <br> <br> <br> 
 
 ### Detalhes do serviço utilizado para gerar wordclouds
 
@@ -99,29 +94,34 @@ Toda vez que esse micro serviço recebe uma tarefa, ele irá recuperar e descrip
 
 ### Detalhes do serviço utilizado para extrair NGrams.
 
-<a href="url"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/Diagrama%20Extrair%20NGrams.png?raw=true" align="left" height="550" width="610" ></a>
+<a href="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/Diagrama%20Extrair%20NGrams.png?raw=true" target="@blank" align="left"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/Diagrama%20Extrair%20NGrams.png?raw=true" align="left" height="250" width="280" ></a>
 
 O micro serviço recebe o ID de uma tarefa através do RabbitMQ, e recupera e decriptografa as sentenças pré processadas daquele arquivo, e na sequência, utilizando os algoritmos de vetorização e TF-IDF da biblioteca Scikit-Learn realiza a contagem de palavras, foram definidos como padrão que o algoritmo só irá considerar palavras que apareçam pelo menos 5 vezes em todo o conjunto de dados, e que não estejam em mais de 80% dos documentos, também foi definido que o máximo de NGrams considerados será 10000.
 
-<a href="url"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20NGrams.png?raw=true" align="right" height="450" width="560" ></a>
-
-<br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> 
-
 Uma vez que os NGrams forem extraídos, juntamente com seu número de ocorrências e valor de relevância a partir do cálculo de TF-IDF, essas informações são salvas no banco de dados, juntamente com a referência para o arquivo que originou essas informações, dessa vez os dados não passam por criptografia antes de serem armazenados, para que seja possível realizar a paginação e ordenação dos dados utilizando os recursos do banco de dados.
+
+<br> 
+
+<a href="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20NGrams.png?raw=true" target="@blank" align="left"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20NGrams.png?raw=true" align="left" height="250" width="300" ></a>
+
+<br> <br> <br> <br> <br> <br> <br> <br> <br> 
 
 ### Detalhes do serviço utilizado para extração de NER.
 
-<a href="url"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/Diagrama%20Extrair%20NER.png?raw=true" align="left" height="550" width="610" ></a>
+<a href="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/Diagrama%20Extrair%20NER.png?raw=true" target="@blank" align="left"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/Diagrama%20Extrair%20NER.png?raw=true" align="left" height="250" width="300" ></a>
 
 Por fim, a cada nova tarefa de extração de entidades, o micro serviço recupera e decriptografa as sentenças pré-processadas do arquivo armazenadas no banco de dados.
 
 Em seguida, cada sentença é submetida a um modelo de inteligência artificial pré-treinado, disponibilizado pela biblioteca Spacy. E as informações sobre cada entidade encontrada é armazenada.
 
-<a href="url"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20NER.png?raw=true" align="right" height="450" width="560" ></a>
-
-<br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> 
-
 Após todas as sentenças serem submetidas a extração de entidades, as entidades passam por uma contagem, para identificar o número de ocorrências e por fim, o texto da entidade, o tipo da entidade e a quantidade de ocorrências são armazenadas no banco de dados, novamente sem criptografia, para permitir a paginação e ordenação dos dados.
+
+<br> <br> 
+
+<a href="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20NER.png?raw=true" target="@blank" align="left"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20NER.png?raw=true" align="left" height="250" width="300" ></a>
+
+
+<br> <br> <br> <br> <br> <br> <br> <br> <br> <br> 
 
 ## Desenvolvimento da página web
 
