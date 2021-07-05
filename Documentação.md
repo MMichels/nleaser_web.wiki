@@ -90,7 +90,7 @@ Toda vez que esse micro serviço recebe uma tarefa, ele irá recuperar e descrip
 
 <a href="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20Wordcloud.png?raw=true" target="@blank" align="left"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20Wordcloud.png?raw=true" align="left" height="250" width="280" ></a>
 
-<br> <br> <br> <br> <br> <br> <br> <br> <br> <br> 
+<br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br>
 
 ### Detalhes do serviço utilizado para extrair NGrams.
 
