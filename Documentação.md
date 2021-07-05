@@ -11,13 +11,14 @@
 
 
 ## Arquitetura Protótipo 
-
+<p>
 Para o desenvolvimento do protótipo, foram utilizadas técnicas comunicação cliente – servidor com uma aplicação front-end, utilizando o Framework ReactJS e servidor NGinx, e uma aplicação back-end, API RestFul, utilizando o framework Flask, acesso ao banco de dados utilizando modelos ORM (Object Relational Mapping – Mapeamento Objeto Relacional), desenvolvimento multicamadas e arquitetura de micro serviços.
 
 A arquitetura de micro serviços faz uso do RabbitMQ, na troca de mensagens entre a API e os micro serviços que estão em execução dentro de containers do Docker.
-
+</p>
 <a href="https://i.ibb.co/NSvj9Tr/arquitetura-nlaser.jpg" target="blank"><img src="https://i.ibb.co/NSvj9Tr/arquitetura-nlaser.jpg" align="left" height="320" width="580" ></a> 
 
+<p>
 Para a implementação dos métodos de NLP foi utilizado a linguagem Python juntamente com bibliotecas e algoritmos prontos e mantidos pela comunidade através do desenvolvimento open source.
 
 A remoção de stopwords utiliza a lista de palavras comuns dos idiomas inglês e português disponibilizadas no pacote NLTK.
@@ -28,7 +29,7 @@ Enquanto o CountVectorizer realiza a contagem das ocorrências de palavras do co
 A extração de wordcloud faz uso da biblioteca Wordcloud , internamente, essa biblioteca utiliza o Scikit-Learn para encontrar a frequência com que cada palavra aparece no conjunto de dados e definir seu tamanho e cor na imagem, em seguida é utilizado o algoritmo integral images para calcular a posição em que cada palavra será escrita.
 
 Por fim, foram utilizados os modelos pré treinados do Spacy  para realizar a extração de entidades, nos idiomas inglês e português.
-
+</p>
 ## Desenvolvimento do protótipo.
 
 Uma vez que as funcionalidades e a arquitetura do software foram definidas, o desenvolvimento se iniciou com dois projetos de código em paralelo, sendo um o front-end, a página web, utilizando o framework ReactJS, e o outro a API, em linguagem Python e utilizando o framework Flask.
@@ -37,15 +38,18 @@ Essa abordagem de desenvolvimento foi adotada para que, a API atue de forma inde
 
 ## Desenvolvimento da API
 
-
+<p>
 Para o desenvolvimento da API foi utilizando o framework Flask, que disponibiliza uma série de recursos para o desenvolvimento de aplicações web. Os dados da aplicação são armazenados em um banco de dados não relacional MongoDB, e por meio do framework Mongo Engine é possível utilizar acesso ao banco de dados no modelo de ORM, o que possibilita que os modelos de dados sejam definidos como classes Python, no código da API, e diminui a necessidade de elaborar e manter as queries para as rotinas de armazenamento, leitura e alteração dos dados no banco.
 
 A API conta com cadastro e login dos usuários utilizando JWT Token, cada usuário recebe também uma chave única de criptografia, que é utilizada junto com a chave primária da API para realizar a criptografia das sentenças de texto, para armazenamento no banco de dados.
 
 Visando a escalabilidade da ferramenta, os algoritmos de processamento dos dados foram desenvolvidos dentro de micro serviços independentes, um para o armazenamento de sentenças, um para gerar wordclouds, um para extrair NGrams e um para a extração de NER.
 
+</p>
+
 <a href="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/Diagrama%20Upload%20Arquivo.png" target="@blank"><img src="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/Diagrama%20Upload%20Arquivo.png" align="left" height="450" width="510" ></a>
 
+<p>
 A API se comunica com o micro serviços através de registros de tarefas no banco de dados e troca de mensagens utilizando o software RabbitMQ, um message broker, que disponibiliza uma forma de comunicação entre serviços utilizando uma fila de mensagens.
 
  De maneira simplificada, a API cria uma tarefa, que pode ser, pré-processar e salvar uma sentença, gerar um wordcloud, extrair NGrams ou extrair os dados de NER, e envia o ID dessa tarefa para a fila da tarefa, que é gerenciada pelo RabbitMQ.
@@ -53,7 +57,7 @@ A API se comunica com o micro serviços através de registros de tarefas no banc
 Cada um dos micros serviços está constantemente “ouvindo” sua respectiva fila no RabbitMQ e aguardando por tarefas, isso também permite que tantos micros serviços quantos forem necessários, desde que existam recursos de hardware suficiente, sejam iniciados para cada tarefa, por exemplo, de acordo com a carga de trabalho da aplicação, podem ser disponibilizados 5 micros serviços para realizar o pré-processamento das sentenças, ou então 3 micros serviços para extração de NGrams, e etc...
 
 Quando o micro – serviço recebe uma tarefa para ser processada, ele irá recuperar os parâmetros para execução da tarefa do banco de dados, e durante o processamento da tarefa ele irá atualizar o progresso e o status da tarefa no BD, assim, a API pode acompanhar o status, progresso e erros de cada tarefa, e retornar essas informações ao usuário.
-
+</p>
 ### Detalhes do serviço de armazenamento das sentenças
 
 <a href="url"><img src="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/NLEaser%20Models%20Upload%20Arquivo.png" align="right" height="350" width="410" ></a>
