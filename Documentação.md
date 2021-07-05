@@ -37,11 +37,13 @@ Essa abordagem de desenvolvimento foi adotada para que, a API atue de forma inde
 
 ## Desenvolvimento da API
 
+
 Para o desenvolvimento da API foi utilizando o framework Flask, que disponibiliza uma série de recursos para o desenvolvimento de aplicações web. Os dados da aplicação são armazenados em um banco de dados não relacional MongoDB, e por meio do framework Mongo Engine é possível utilizar acesso ao banco de dados no modelo de ORM, o que possibilita que os modelos de dados sejam definidos como classes Python, no código da API, e diminui a necessidade de elaborar e manter as queries para as rotinas de armazenamento, leitura e alteração dos dados no banco.
 
 A API conta com cadastro e login dos usuários utilizando JWT Token, cada usuário recebe também uma chave única de criptografia, que é utilizada junto com a chave primária da API para realizar a criptografia das sentenças de texto, para armazenamento no banco de dados.
 
 Visando a escalabilidade da ferramenta, os algoritmos de processamento dos dados foram desenvolvidos dentro de micro serviços independentes, um para o armazenamento de sentenças, um para gerar wordclouds, um para extrair NGrams e um para a extração de NER.
+<a href="url"><img src="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/Diagrama%20Upload%20Arquivo.png" align="left" height="450" width="510" ></a>
 
 A API se comunica com o micro serviços através de registros de tarefas no banco de dados e troca de mensagens utilizando o software RabbitMQ, um message broker, que disponibiliza uma forma de comunicação entre serviços utilizando uma fila de mensagens.
 
@@ -52,6 +54,8 @@ Cada um dos micros serviços está constantemente “ouvindo” sua respectiva f
 Quando o micro – serviço recebe uma tarefa para ser processada, ele irá recuperar os parâmetros para execução da tarefa do banco de dados, e durante o processamento da tarefa ele irá atualizar o progresso e o status da tarefa no BD, assim, a API pode acompanhar o status, progresso e erros de cada tarefa, e retornar essas informações ao usuário.
 
 ### Detalhes do serviço de armazenamento das sentenças
+
+<a href="url"><img src="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/NLEaser%20Models%20Upload%20Arquivo.png" align="right" height="350" width="410" ></a>
 
 Toda vez que o usuário envia um arquivo para a API, a mesma irá realizar a leitura do arquivo, e das sentenças desse arquivo, de acordo com os parâmetros enviados pelo usuário.
 
@@ -68,19 +72,37 @@ Após o pré-processamento, o texto original, e o texto processado, ambos cripto
 
 ### Detalhes do serviço utilizado para gerar wordclouds
 
+<a href="url"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/Diagrama%20Gerar%20WordCloud.png?raw=true" align="left" height="550" width="610" ></a>
+
 Toda vez que esse micro serviço recebe uma tarefa, ele irá recuperar e descriptografar as sentenças pré-processadas do banco de dados e, utilizado a biblioteca WordCloud, a imagem do wordcloud é gerada, utilizando as stopwords do idioma, disponibilizadas pela biblioteca NLTK, os bytes da imagem são convertidos para o padrão Base64, criptografados e armazenados no banco de dados, juntamente com a referência para o arquivo de origem das sentenças.
+
+<a href="url"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20Wordcloud.png?raw=true" align="right" height="450" width="560" ></a>
+
+<br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br>
 
 ### Detalhes do serviço utilizado para extrair NGrams.
 
+<a href="url"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/Diagrama%20Extrair%20NGrams.png?raw=true" align="left" height="550" width="610" ></a>
+
 O micro serviço recebe o ID de uma tarefa através do RabbitMQ, e recupera e decriptografa as sentenças pré processadas daquele arquivo, e na sequência, utilizando os algoritmos de vetorização e TF-IDF da biblioteca Scikit-Learn realiza a contagem de palavras, foram definidos como padrão que o algoritmo só irá considerar palavras que apareçam pelo menos 5 vezes em todo o conjunto de dados, e que não estejam em mais de 80% dos documentos, também foi definido que o máximo de NGrams considerados será 10000.
+
+<a href="url"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20NGrams.png?raw=true" align="right" height="450" width="560" ></a>
+
+<br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> 
 
 Uma vez que os NGrams forem extraídos, juntamente com seu número de ocorrências e valor de relevância a partir do cálculo de TF-IDF, essas informações são salvas no banco de dados, juntamente com a referência para o arquivo que originou essas informações, dessa vez os dados não passam por criptografia antes de serem armazenados, para que seja possível realizar a paginação e ordenação dos dados utilizando os recursos do banco de dados.
 
 ### Detalhes do serviço utilizado para extração de NER.
 
+<a href="url"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/Diagrama%20Extrair%20NER.png?raw=true" align="left" height="550" width="610" ></a>
+
 Por fim, a cada nova tarefa de extração de entidades, o micro serviço recupera e decriptografa as sentenças pré-processadas do arquivo armazenadas no banco de dados.
 
 Em seguida, cada sentença é submetida a um modelo de inteligência artificial pré-treinado, disponibilizado pela biblioteca Spacy. E as informações sobre cada entidade encontrada é armazenada.
+
+<a href="url"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20NER.png?raw=true" align="right" height="450" width="560" ></a>
+
+<br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> 
 
 Após todas as sentenças serem submetidas a extração de entidades, as entidades passam por uma contagem, para identificar o número de ocorrências e por fim, o texto da entidade, o tipo da entidade e a quantidade de ocorrências são armazenadas no banco de dados, novamente sem criptografia, para permitir a paginação e ordenação dos dados.
 
