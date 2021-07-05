@@ -1,6 +1,6 @@
 # Questionário
 
-Para a avaliação do protótipo desenvolvido, foi disponibilizado [este formulário](https://drive.google.com/file/d/113w0jAOkYAWprxk761ahhKLeOAT92nDY/view?usp=sharing) online, utilizando a ferramenta [Google Forms](https://www.google.com/intl/pt-BR/forms/about/).
+Para a avaliação do protótipo desenvolvido, foi disponibilizado [esta pesquisa] exploratória, com 18 questões(https://drive.google.com/file/d/113w0jAOkYAWprxk761ahhKLeOAT92nDY/view?usp=sharing), utilizando a ferramenta [Google Forms](https://www.google.com/intl/pt-BR/forms/about/).
 
 # Respostas
 
