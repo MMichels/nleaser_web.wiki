@@ -102,7 +102,7 @@ Uma vez que os NGrams forem extraídos, juntamente com seu número de ocorrênci
 
 <a href="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20NGrams.png?raw=true" target="@blank" align="left"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20NGrams.png?raw=true" align="left" height="250" width="300" ></a>
 
-<br> <br> <br> <br> <br> <br> <br> <br> <br> 
+<br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> 
 
 ### Detalhes do serviço utilizado para extração de NER.
 
