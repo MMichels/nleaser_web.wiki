@@ -83,9 +83,9 @@ Após o pré-processamento, o texto original, e o texto processado, ambos cripto
 
 <a href="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/Diagrama%20Gerar%20WordCloud.png?raw=true" target="@blank" align="left" ><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/Diagrama%20Gerar%20WordCloud.png?raw=true" align="left" height="250" width="270" ></a>
 
-<br> <br> <br> <br> <br> <br> <br> <br> <br> <br> 
-
 Toda vez que esse micro serviço recebe uma tarefa, ele irá recuperar e descriptografar as sentenças pré-processadas do banco de dados e, utilizado a biblioteca WordCloud, a imagem do wordcloud é gerada, utilizando as stopwords do idioma, disponibilizadas pela biblioteca NLTK, os bytes da imagem são convertidos para o padrão Base64, criptografados e armazenados no banco de dados, juntamente com a referência para o arquivo de origem das sentenças.
+
+<br> <br> <br> <br> <br> <br> 
 
 <a href="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20Wordcloud.png?raw=true" target="@blank" align="left"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20Wordcloud.png?raw=true" align="left" height="250" width="280" ></a>
 
