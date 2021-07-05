@@ -47,8 +47,6 @@ Visando a escalabilidade da ferramenta, os algoritmos de processamento dos dados
 
 </p>
 
-<a href="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/Diagrama%20Upload%20Arquivo.png" target="@blank"><img src="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/Diagrama%20Upload%20Arquivo.png" align="left" height="450" width="510" ></a>
-
 <p>
 A API se comunica com o micro serviços através de registros de tarefas no banco de dados e troca de mensagens utilizando o software RabbitMQ, um message broker, que disponibiliza uma forma de comunicação entre serviços utilizando uma fila de mensagens.
 
@@ -63,8 +61,10 @@ Quando o micro – serviço recebe uma tarefa para ser processada, ele irá recu
 
 ### Detalhes do serviço de armazenamento das sentenças
 
+<a href="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/Diagrama%20Upload%20Arquivo.png" target="@blank"><img src="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/Diagrama%20Upload%20Arquivo.png" align="left" height="450" width="510" ></a>
 
-<a href="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/NLEaser%20Models%20Upload%20Arquivo.png" target="@blank"><img src="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/NLEaser%20Models%20Upload%20Arquivo.png" align="left" height="350" width="410" ></a>
+
+
 
 Toda vez que o usuário envia um arquivo para a API, a mesma irá realizar a leitura do arquivo, e das sentenças desse arquivo, de acordo com os parâmetros enviados pelo usuário.
 
@@ -75,9 +75,15 @@ Então, para cada sentença do arquivo, é gerada uma “tarefa de importação 
 
 Do outro lado da linha, o micro serviço de importação de sentenças estará aguardando por mensagens na fila do RabbitMQ, e a cada nova mensagem ele irá recuperar as informações da tarefa no BD.
 
+<br> <br> <br> 
+
+<a href="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/NLEaser%20Models%20Upload%20Arquivo.png" target="@blank"><img src="https://raw.githubusercontent.com/MMichels/nleaser_web/master/public/images/diagramas/NLEaser%20Models%20Upload%20Arquivo.png" align="left" height="350" width="410" ></a>
+
 Utilizando as referências para o arquivo e para o usuário dono daquele arquivo, a chave de criptografia é recuperada, o texto é decriptografado e utilizando regras de expressão regular e a biblioteca NLTK (Natural Language Tool Kit), passa por um pré-processamento que irá colocar todas as letras em minúsculo, remove números e remove acentos e pontuação.
 
 Após o pré-processamento, o texto original, e o texto processado, ambos criptografados, juntamente com a referência para as informações do arquivo, são armazenados no banco de dados.
+
+<br> <br> <br> <br> <br> <br> <br> <br> 
 
 ### Detalhes do serviço utilizado para gerar wordclouds
 
