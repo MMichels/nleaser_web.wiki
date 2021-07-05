@@ -86,7 +86,7 @@ Após o pré-processamento, o texto original, e o texto processado, ambos cripto
 
 Toda vez que esse micro serviço recebe uma tarefa, ele irá recuperar e descriptografar as sentenças pré-processadas do banco de dados e, utilizado a biblioteca WordCloud, a imagem do wordcloud é gerada, utilizando as stopwords do idioma, disponibilizadas pela biblioteca NLTK, os bytes da imagem são convertidos para o padrão Base64, criptografados e armazenados no banco de dados, juntamente com a referência para o arquivo de origem das sentenças.
 
-<br> <br> <br> <br> <br> <br> 
+<br> <br> <br> <br> <br> 
 
 <a href="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20Wordcloud.png?raw=true" target="@blank" align="left"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20Wordcloud.png?raw=true" align="left" height="250" width="280" ></a>
 
@@ -99,8 +99,6 @@ Toda vez que esse micro serviço recebe uma tarefa, ele irá recuperar e descrip
 O micro serviço recebe o ID de uma tarefa através do RabbitMQ, e recupera e decriptografa as sentenças pré processadas daquele arquivo, e na sequência, utilizando os algoritmos de vetorização e TF-IDF da biblioteca Scikit-Learn realiza a contagem de palavras, foram definidos como padrão que o algoritmo só irá considerar palavras que apareçam pelo menos 5 vezes em todo o conjunto de dados, e que não estejam em mais de 80% dos documentos, também foi definido que o máximo de NGrams considerados será 10000.
 
 Uma vez que os NGrams forem extraídos, juntamente com seu número de ocorrências e valor de relevância a partir do cálculo de TF-IDF, essas informações são salvas no banco de dados, juntamente com a referência para o arquivo que originou essas informações, dessa vez os dados não passam por criptografia antes de serem armazenados, para que seja possível realizar a paginação e ordenação dos dados utilizando os recursos do banco de dados.
-
-<br> 
 
 <a href="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20NGrams.png?raw=true" target="@blank" align="left"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20NGrams.png?raw=true" align="left" height="250" width="300" ></a>
 
@@ -115,7 +113,6 @@ Por fim, a cada nova tarefa de extração de entidades, o micro serviço recuper
 Em seguida, cada sentença é submetida a um modelo de inteligência artificial pré-treinado, disponibilizado pela biblioteca Spacy. E as informações sobre cada entidade encontrada é armazenada.
 
 Após todas as sentenças serem submetidas a extração de entidades, as entidades passam por uma contagem, para identificar o número de ocorrências e por fim, o texto da entidade, o tipo da entidade e a quantidade de ocorrências são armazenadas no banco de dados, novamente sem criptografia, para permitir a paginação e ordenação dos dados.
-
 
 
 <a href="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20NER.png?raw=true" target="@blank" align="left"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20NER.png?raw=true" align="left" height="250" width="300" ></a>
