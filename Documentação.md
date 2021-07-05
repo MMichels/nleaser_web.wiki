@@ -116,7 +116,7 @@ Em seguida, cada sentença é submetida a um modelo de inteligência artificial 
 
 Após todas as sentenças serem submetidas a extração de entidades, as entidades passam por uma contagem, para identificar o número de ocorrências e por fim, o texto da entidade, o tipo da entidade e a quantidade de ocorrências são armazenadas no banco de dados, novamente sem criptografia, para permitir a paginação e ordenação dos dados.
 
-<br> <br> 
+
 
 <a href="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20NER.png?raw=true" target="@blank" align="left"><img src="https://github.com/MMichels/nleaser_web/blob/master/public/images/diagramas/NLEaser%20Models%20NER.png?raw=true" align="left" height="250" width="300" ></a>
 
