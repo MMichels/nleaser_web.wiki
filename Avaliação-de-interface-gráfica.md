@@ -1,0 +1,1 @@
+O processo de avaliação da interface gráfica foi realizado em 3 etapas.
