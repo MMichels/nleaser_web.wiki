@@ -19,4 +19,5 @@ Arquivos para teste:
 
 ***
 [Documentação](https://github.com/MMichels/nleaser_web/wiki/Documentação)\
+[Avaliação dos Wireframes](https://github.com/MMichels/nleaser_web/wiki/Avalia%C3%A7%C3%A3o-de-interface-gr%C3%A1fica)
 [Pesquisa exploratória](https://github.com/MMichels/nleaser_web/wiki/Pesquisa-exploratória)
